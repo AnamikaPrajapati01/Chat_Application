@@ -14,7 +14,7 @@ dotenv.config();
 const port = process.env.PORT || 8000;
 
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
+    origin: ['https://realtime-chatapplication-gn97.onrender.com'],
     credentials: true,
 }));
 

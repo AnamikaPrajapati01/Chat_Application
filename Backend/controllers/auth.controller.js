@@ -30,8 +30,8 @@ export const signup = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-            sameSite: "Lax",
-            secure: false,
+            sameSite: "None",
+            secure: true,
         })
         return res.status(201).json({ message: "User created successfully", user: { _id: user._id, username: user.username, email: user.email } });
 
@@ -72,8 +72,8 @@ export const login = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-            sameSite: "Lax",
-            secure: false,
+            sameSite: "None",
+            secure: true,
         });
 
         console.log("Login successful for email:", email);
@@ -100,7 +100,7 @@ export const logout = async (req, res) => {
     try {
         res.clearCookie("token", {
             httpOnly: true,
-            sameSite: "Lax",
+            sameSite: "None",
             secure: false,
         });
         return res.status(200).json({ message: "Logout successful" });
