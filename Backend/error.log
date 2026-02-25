@@ -1,0 +1,22 @@
+2026-02-17T11:42:44.055Z Signup Error: MongoServerError: E11000 duplicate key error collection: realtime-chat-app.users index: Username_1 dup key: { Username: null }
+    at InsertOneOperation.handleOk (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at tryOperation (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\operations\execute_operation.js:216:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async executeOperation (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\operations\execute_operation.js:80:16)
+    at async Collection.insertOne (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\collection.js:154:16)
+    at async model.$__save (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:400:16)
+    at async model.save (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:614:5)
+    at async C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:2750:9
+    at async Promise.all (index 0)
+    at async Function.create (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:2735:11)
+2026-02-17T11:43:58.091Z Signup Error: MongoServerError: E11000 duplicate key error collection: realtime-chat-app.users index: Username_1 dup key: { Username: null }
+    at InsertOneOperation.handleOk (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at tryOperation (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\operations\execute_operation.js:216:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async executeOperation (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\operations\execute_operation.js:80:16)
+    at async Collection.insertOne (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongodb\lib\collection.js:154:16)
+    at async model.$__save (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:400:16)
+    at async model.save (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:614:5)
+    at async C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:2750:9
+    at async Promise.all (index 0)
+    at async Function.create (C:\Users\Dell\Desktop\CHAT-APP\Backend\node_modules\mongoose\lib\model.js:2735:11)
