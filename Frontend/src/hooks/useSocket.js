@@ -10,10 +10,12 @@ const useSocket = () => {
 
     useEffect(() => {
         if (userData && userData._id) {
-            const newSocket = io("http://localhost:8000", {
+            const newSocket = io("https://realtime-chatapplication-b8sg.onrender.com", {
                 query: {
                     userId: userData._id,
                 },
+                transports: ["websocket"],  // Force WebSocket (avoid slow HTTP polling on Render)
+                withCredentials: true,
             });
 
             setSocket(newSocket);

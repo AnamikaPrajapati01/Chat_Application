@@ -1,19 +1,23 @@
 import { useEffect } from "react";
 import { useSocketContext } from "../App";
-import { useDispatch, useSelector } from "react-redux";
-import { setMessage } from "../redux/messageSlice";
+import { useDispatch } from "react-redux";
+import { addMessage } from "../redux/messageSlice";
 
 const useListenMessages = () => {
     const { socket } = useSocketContext();
-    const { messages } = useSelector((state) => state.message);
     const dispatch = useDispatch();
 
     useEffect(() => {
-        socket?.on("newMessage", (newMessage) => {
-            dispatch(setMessage([...messages, newMessage]));
-        });
+        if (!socket) return;
 
-        return () => socket?.off("newMessage");
-    }, [socket, setMessage, messages]);
+        const handleNewMessage = (newMessage) => {
+            dispatch(addMessage(newMessage));
+        };
+
+        socket.on("newMessage", handleNewMessage);
+
+        return () => socket.off("newMessage", handleNewMessage);
+    }, [socket, dispatch]); // ✅ No 'messages' dependency — avoids stale closure bug
 };
+
 export default useListenMessages;
